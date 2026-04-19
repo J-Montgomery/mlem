@@ -1,0 +1,170 @@
+#ifndef MLEM_CMATH_H_
+#define MLEM_CMATH_H_
+
+#ifdef __cplusplus
+namespace mlem {
+
+#define CONSTEXPR constexpr
+#define NOEXCEPT noexcept
+#else
+#define CONSTEXPR const
+#define NOEXCEPT
+#endif /* __cplusplus */
+
+#if __cplusplus >= 202002L
+#define FEATURE_CXX20(expr) expr
+#else
+#define FEATURE_CXX20(expr)
+#endif /* __cplusplus >= 202002L */
+
+#if __cpp_lib_constexpr_cmath >= 202202L
+#define FEATURE_CXX23(expr) expr
+#else
+#define FEATURE_CXX23(expr)
+#endif /* __cpp_lib_constexpr_cmath >= 202202L */
+
+#if __cpp_lib_constexpr_cmath >= 202306L
+#define FEATURE_CXX26(expr) expr
+#else
+#define FEATURE_CXX26(expr)
+#endif /* __cpp_lib_constexpr_cmath >= 202306L */
+
+#ifndef MLEM_FLOAT_TYPE
+#define MLEM_FLOAT_TYPE float
+#endif /* MLEM_FLOAT_TYPE */
+
+
+typedef MLEM_FLOAT_TYPE float_type;
+
+float_type acos(float_type x);
+float_type asin(float_type x);
+float_type atan(float_type x);
+float_type atan2(float_type y, float_type x);
+
+float_type cos(float_type x);
+float_type sin(float_type x);
+float_type tan(float_type x);
+
+float_type acosh(float_type x);
+float_type asinh(float_type x);
+float_type atanh(float_type x);
+
+float_type cosh(float_type x);
+float_type sinh(float_type x);
+float_type tanh(float_type x);
+
+float_type exp(float_type x);
+float_type exp2(float_type x);
+float_type expm1(float_type x);
+
+CONSTEXPR float_type frexp(float_type value, int* exp);
+CONSTEXPR int ilogb(float_type x);
+CONSTEXPR float_type ldexp(float_type x, int exp);
+
+float_type log(float_type x);
+float_type log10(float_type x);
+float_type log1p(float_type x);
+float_type log2(float_type x);
+CONSTEXPR float_type logb(float_type x);
+
+CONSTEXPR float_type modf(float_type value, float_type* iptr);
+CONSTEXPR float_type scalbn(float_type x, int n);
+CONSTEXPR float_type scalbln(float_type x, long int n);
+
+CONSTEXPR int abs(int j);
+CONSTEXPR long int abs(long int j);
+CONSTEXPR long long int abs(long long int j);
+CONSTEXPR float abs(float_type j);
+CONSTEXPR float_type fabs(float_type x);
+
+float_type hypot(float_type x, float_type y);
+float hypot(float_type x,
+            float_type y,
+            float_type z);
+
+float_type pow(float_type x, float_type y);
+float_type sqrt(float_type x);
+float_type cbrt(float_type x);
+
+float_type erf(float_type x);
+float_type erfc(float_type x);
+float_type lgamma(float_type x);
+float_type tgamma(float_type x);
+
+CONSTEXPR float_type ceil(float_type x);
+CONSTEXPR float_type floor(float_type x);
+
+float_type nearbyint(float_type x);
+float_type rint(float_type x);
+long int lrint(float_type x);
+long long int llrint(float_type x);
+
+CONSTEXPR float_type round(float_type x);
+CONSTEXPR long int lround(float_type x);
+CONSTEXPR long long int llround(float_type x);
+CONSTEXPR float_type trunc(float_type x);
+
+CONSTEXPR float_type fmod(float_type x, float_type y);
+CONSTEXPR float_type remainder(float_type x, float_type y);
+CONSTEXPR float_type remquo(float_type x, float_type y, int* quo);
+CONSTEXPR float_type copysign(float_type x, float_type y);
+
+double nan(const char* tagp);
+
+CONSTEXPR float_type nextafter(float_type x, float_type y);
+CONSTEXPR float_type nexttoward(float_type x, long double y);
+
+CONSTEXPR float_type fdim(float_type x, float_type y);
+CONSTEXPR float_type fmax(float_type x, float_type y);
+CONSTEXPR float_type fmin(float_type x, float_type y);
+CONSTEXPR float_type fma(float_type x, float_type y, float_type z);
+
+CONSTEXPR float_type lerp(float_type a, float_type b, float_type t) NOEXCEPT;
+
+// classification / comparison functions
+CONSTEXPR int fpclassify(float_type x);
+CONSTEXPR bool isfinite(float_type x);
+CONSTEXPR bool isinf(float_type x);
+CONSTEXPR bool isnan(float_type x);
+CONSTEXPR bool isnormal(float_type x);
+CONSTEXPR bool signbit(float_type x);
+CONSTEXPR bool isgreater(float_type x,float_type y);
+CONSTEXPR bool isgreaterequal(float_type x, float_type y);
+CONSTEXPR bool isless(float_type x, float_type y);
+CONSTEXPR bool islessequal(float_type x, float_type y);
+CONSTEXPR bool islessgreater(float_type x, float_type y);
+CONSTEXPR bool isunordered(float_type x, float_type y);
+
+// special functions
+
+float_type assoc_laguerre(unsigned n, unsigned m,float_type x);
+float_type assoc_legendre(unsigned l, unsigned m, float_type x);
+float_type beta(float_type x, float_type y);
+
+float_type comp_ellint_1(float_type k);
+float_type comp_ellint_2(float_type k);
+float_type comp_ellint_3(float_type k, float_type nu);
+
+float_type cyl_bessel_i(float_type nu, float_type x);
+float_type cyl_bessel_j(float_type nu, float_type x);
+float_type cyl_bessel_k(float_type nu, float_type x);
+float_type cyl_neumann(float_type nu, float_type x);
+
+float_type ellint_1(float_type k, float_type phi);
+float_type ellint_2(float_type k, float_type phi);
+float_type ellint_3(float_type k, float_type nu, float_type phi);
+
+float_type expint(float_type x);
+float_type hermite(unsigned n, float_type x);
+float_type laguerre(unsigned n, float_type x);
+float_type legendre(unsigned l, float_type x);
+
+float_type riemann_zeta(float_type x);
+float_type sph_bessel(unsigned n, float_type x);
+float_type sph_legendre(unsigned l, unsigned m, float_type theta);
+float_type sph_neumann(unsigned n, float_type x);
+
+#ifdef __cplusplus
+}
+#endif /* __cplusplus */
+#endif /* MLEM_CMATH_H_ */

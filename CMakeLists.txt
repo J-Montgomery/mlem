@@ -1,32 +1,49 @@
-cmake_minimum_required(VERSION 3.0)
+cmake_minimum_required(VERSION 3.21)
 
-set(CMAKE_CXX_STANDARD 17)
 project(
-    simple_pregel
+    mlem
     VERSION 0.0.1
     LANGUAGES CXX
 )
 
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 find_package(GTest REQUIRED)
 
-# set(CMAKE_VERBOSE_MAKEFILE ON) 
-set(CMAKE_BUILD_TYPE "Debug")
-set(CMAKE_EXPORT_COMPILE_COMMANDS True)
-set(CMAKE_CXX_FLAGS_DEBUG "${CMAKE_CXX_FLAGS_DEBUG} -g3 -ggdb")
-set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_LINKER_FLAGS_DEBUG} -fno-omit-frame-pointer -Wall")
+add_library(mlem_compiler_flags INTERFACE)
+target_compile_options(mlem_compiler_flags INTERFACE
+    -Wall
+    -Weverything
+    -ffp-contract=none
+    $<$<CONFIG:Debug>:-g3 -ggdb>
+)
+target_link_options(mlem_compiler_flags INTERFACE
+    $<$<CONFIG:Debug>:-fno-omit-frame-pointer>
+)
 
-file(GLOB_RECURSE ALL_SOURCE_FILES ${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp ${CMAKE_CURRENT_SOURCE_DIR}/headers/*.hh)
-add_custom_target(format COMMAND clang-format-16 -i ${ALL_SOURCE_FILES})
+add_library(mlem
+    src/mlem.cpp
+    src/f32/stdlib_stubs.cpp
+)
 
-add_library(simple_pregel INTERFACE)
-target_include_directories(simple_pregel INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/headers)
-
-add_executable(pregel_tests)
-target_link_libraries(pregel_tests GTest::gtest_main)
-target_sources(pregel_tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/pregel_tests.cpp)
+target_include_directories(mlem PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/headers>
+    $<INSTALL_INTERFACE:include>
+)
+target_link_libraries(mlem PRIVATE mlem_compiler_flags)
 
 enable_testing()
-gtest_discover_tests(pregel_tests)
 
-#####################################
+add_executable(mlem_f32_tests tests/f32/f32_tests.cpp)
+target_link_libraries(mlem_f32_tests
+    PRIVATE
+        mlem 
+        mlem_compiler_flags 
+        GTest::gtest_main
+)
+gtest_discover_tests(mlem_f32_tests)
 
+file(GLOB_RECURSE FORMAT_SOURCES src/*.cpp headers/*.hh)
+add_custom_target(format COMMAND clang-format-18 -i ${FORMAT_SOURCES})
