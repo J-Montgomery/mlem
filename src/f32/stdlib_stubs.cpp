@@ -68,15 +68,15 @@ float_type expm1(float_type x) {
     return std::expm1(x);
 }
 
-CONSTEXPR float_type frexp(float_type value, int* exp) {
+FEATURE_CXX23(constexpr) float_type frexp(float_type value, int* exp) {
     return std::frexp(value, exp);
 }
 
-CONSTEXPR int ilogb(float_type x) {
-    return std::ilogb(value, exp);
+FEATURE_CXX23(constexpr) int ilogb(float_type x) {
+    return std::ilogb(x);
 }
 
-CONSTEXPR float_type ldexp(float_type x, int exp) {
+FEATURE_CXX23(constexpr) float_type ldexp(float_type x, int exp) {
     return std::ldexp(x, exp);
 }
 
@@ -95,39 +95,39 @@ float_type log2(float_type x) {
     return std::log2(x);
 }
 
-CONSTEXPR float_type logb(float_type x) {
+FEATURE_CXX23(constexpr) float_type logb(float_type x) {
     return std::logb(x);
 }
 
-CONSTEXPR float_type modf(float_type value, float_type* iptr) {
+FEATURE_CXX23(constexpr) float_type modf(float_type value, float_type* iptr) {
     return std::modf(value, iptr);
 }
 
-CONSTEXPR float_type scalbn(float_type x, int n) {
+FEATURE_CXX23(constexpr) float_type scalbn(float_type x, int n) {
     return std::scalbn(x, n);
 }
 
-CONSTEXPR float_type scalbln(float_type x, long int n) {
+FEATURE_CXX23(constexpr) float_type scalbln(float_type x, long int n) {
     return std::scalbln(x, n);
 }
 
-CONSTEXPR int abs(int j) {
+FEATURE_CXX23(constexpr) int abs(int j) {
     return std::abs(j);
 }
 
-CONSTEXPR long int abs(long int j) {
+FEATURE_CXX23(constexpr) long int abs(long int j) {
     return std::abs(j);
 }
 
-CONSTEXPR long long int abs(long long int j) {
+FEATURE_CXX23(constexpr) long long int abs(long long int j) {
     return std::abs(j);
 }
 
-CONSTEXPR float abs(float_type j) {
+FEATURE_CXX23(constexpr) float abs(float_type j) {
     return std::abs(j);
 }
 
-CONSTEXPR float_type fabs(float_type x) {
+FEATURE_CXX23(constexpr) float_type fabs(float_type x) {
     return std::fabs(x);
 }
 
@@ -169,12 +169,12 @@ float_type tgamma(float_type x) {
     return std::tgamma(x);
 }
 
-CONSTEXPR float_type ceil(float_type x) {
+FEATURE_CXX23(constexpr) float_type ceil(float_type x) {
     return std::ceil(x);
 }
 
-CONSTEXPR float_type floor(float_type x) {
-    return std::float(x);
+FEATURE_CXX23(constexpr) float_type floor(float_type x) {
+    return std::floor(x);
 }
 
 float_type nearbyint(float_type x) {
@@ -193,35 +193,35 @@ long long int llrint(float_type x) {
     return std::llrint(x);
 }
 
-CONSTEXPR float_type round(float_type x) {
+FEATURE_CXX23(constexpr) float_type round(float_type x) {
     return std::round(x);
 }
 
-CONSTEXPR long int lround(float_type x) {
-    return std:lround(x);
+FEATURE_CXX23(constexpr) long int lround(float_type x) {
+    return std::lround(x);
 }
 
-CONSTEXPR long long int llround(float_type x) {
+FEATURE_CXX23(constexpr) long long int llround(float_type x) {
     return std::llround(x);
 }
 
-CONSTEXPR float_type trunc(float_type x) {
+FEATURE_CXX23(constexpr) float_type trunc(float_type x) {
     return std::trunc(x);
 }
 
-CONSTEXPR float_type fmod(float_type x, float_type y) {
+FEATURE_CXX23(constexpr) float_type fmod(float_type x, float_type y) {
     return std::fmod(x, y);
 }
 
-CONSTEXPR float_type remainder(float_type x, float_type y) {
+FEATURE_CXX23(constexpr) float_type remainder(float_type x, float_type y) {
     return std::remainder(x, y);
 }
 
-CONSTEXPR float_type remquo(float_type x, float_type y, int* quo) {
+FEATURE_CXX23(constexpr) float_type remquo(float_type x, float_type y, int* quo) {
     return std::remquo(x, y, quo);
 }
 
-CONSTEXPR float_type copysign(float_type x, float_type y) {
+FEATURE_CXX23(constexpr) float_type copysign(float_type x, float_type y) {
     return std::copysign(x, y);
 }
 
@@ -229,81 +229,83 @@ double nan(const char* tagp) {
     return std::nan(tagp);
 }
 
-CONSTEXPR float_type nextafter(float_type x, float_type y) {
+FEATURE_CXX23(constexpr) float_type nextafter(float_type x, float_type y) {
     return std::nextafter(x, y);
 }
 
-CONSTEXPR float_type nexttoward(float_type x, long double y) {
+FEATURE_CXX23(constexpr) float_type nexttoward(float_type x, long double y) {
     return std::nexttoward(x, y);
 }
 
-CONSTEXPR float_type fdim(float_type x, float_type y) {
+FEATURE_CXX23(constexpr) float_type fdim(float_type x, float_type y) {
     return std::fdim(x, y);
 }
 
-CONSTEXPR float_type fmax(float_type x, float_type y) {
+FEATURE_CXX23(constexpr) float_type fmax(float_type x, float_type y) {
     return std::fmax(x, y);
 }
 
-CONSTEXPR float_type fmin(float_type x, float_type y) {
+FEATURE_CXX23(constexpr) float_type fmin(float_type x, float_type y) {
     return std::fmin(x, y);
 }
 
-CONSTEXPR float_type fma(float_type x, float_type y, float_type z) {
+FEATURE_CXX23(constexpr) float_type fma(float_type x, float_type y, float_type z) {
     return std::fma(x, y, z);
 }
 
-CONSTEXPR float_type lerp(float_type a, float_type b, float_type t) NOEXCEPT {
+#if __cpp_lib_interpolate >= 201902L
+FEATURE_CXX23(constexpr) float_type lerp(float_type a, float_type b, float_type t) NOEXCEPT {
     return std::lerp(a, b, t);
 }
+#endif /* __cpp_lib_interpolate >= 201902L */
 
 // classication
-CONSTEXPR int fpclassify(float_type x) {
+FEATURE_CXX23(constexpr) int fpclassify(float_type x) {
     return std::fpclassify(x);
 }
 
-CONSTEXPR bool isfinite(float_type x) {
+FEATURE_CXX23(constexpr) bool isfinite(float_type x) {
     return std::isfinite(x);
 }
 
-CONSTEXPR bool isinf(float_type x) {
+FEATURE_CXX23(constexpr) bool isinf(float_type x) {
     return std::isinf(x);
 }
 
-CONSTEXPR bool isnan(float_type x) {
+FEATURE_CXX23(constexpr) bool isnan(float_type x) {
     return std::isnan(x);
 }
 
-CONSTEXPR bool isnormal(float_type x) {
+FEATURE_CXX23(constexpr) bool isnormal(float_type x) {
     return std::isnormal(x);
 }
 
-CONSTEXPR bool signbit(float_type x) {
+FEATURE_CXX23(constexpr) bool signbit(float_type x) {
     return std::signbit(x);
 }
 
 // comparison
-CONSTEXPR bool isgreater(float_type x, float_type y) {
+FEATURE_CXX23(constexpr) bool isgreater(float_type x, float_type y) {
     return std::isgreater(x, y);
 }
 
-CONSTEXPR bool isgreaterequal(float_type x, float_type y) {
+FEATURE_CXX23(constexpr) bool isgreaterequal(float_type x, float_type y) {
     return std::isgreaterequal(x, y);
 }
 
-CONSTEXPR bool isless(float_type x, float_type y) {
+FEATURE_CXX23(constexpr) bool isless(float_type x, float_type y) {
     return std::isless(x, y);
 }
 
-CONSTEXPR bool islessequal(float_type x, float_type y) {
+FEATURE_CXX23(constexpr) bool islessequal(float_type x, float_type y) {
     return std::islessequal(x, y);
 }
 
-CONSTEXPR bool islessgreater(float_type x, float_type y) {
+FEATURE_CXX23(constexpr) bool islessgreater(float_type x, float_type y) {
     return std::islessgreater(x, y);
 }
 
-CONSTEXPR bool isunordered(float_type x, float_type y) {
+FEATURE_CXX23(constexpr) bool isunordered(float_type x, float_type y) {
     return std::isunordered(x, y);
 }
 

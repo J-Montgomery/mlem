@@ -4,10 +4,8 @@
 #ifdef __cplusplus
 namespace mlem {
 
-#define CONSTEXPR constexpr
 #define NOEXCEPT noexcept
 #else
-#define CONSTEXPR const
 #define NOEXCEPT
 #endif /* __cplusplus */
 
@@ -57,25 +55,25 @@ float_type exp(float_type x);
 float_type exp2(float_type x);
 float_type expm1(float_type x);
 
-CONSTEXPR float_type frexp(float_type value, int* exp);
-CONSTEXPR int ilogb(float_type x);
-CONSTEXPR float_type ldexp(float_type x, int exp);
+FEATURE_CXX23(constexpr) float_type frexp(float_type value, int* exp);
+FEATURE_CXX23(constexpr) int ilogb(float_type x);
+FEATURE_CXX23(constexpr) float_type ldexp(float_type x, int exp);
 
 float_type log(float_type x);
 float_type log10(float_type x);
 float_type log1p(float_type x);
 float_type log2(float_type x);
-CONSTEXPR float_type logb(float_type x);
+FEATURE_CXX23(constexpr) float_type logb(float_type x);
 
-CONSTEXPR float_type modf(float_type value, float_type* iptr);
-CONSTEXPR float_type scalbn(float_type x, int n);
-CONSTEXPR float_type scalbln(float_type x, long int n);
+FEATURE_CXX23(constexpr) float_type modf(float_type value, float_type* iptr);
+FEATURE_CXX23(constexpr) float_type scalbn(float_type x, int n);
+FEATURE_CXX23(constexpr) float_type scalbln(float_type x, long int n);
 
-CONSTEXPR int abs(int j);
-CONSTEXPR long int abs(long int j);
-CONSTEXPR long long int abs(long long int j);
-CONSTEXPR float abs(float_type j);
-CONSTEXPR float_type fabs(float_type x);
+FEATURE_CXX23(constexpr) int abs(int j);
+FEATURE_CXX23(constexpr) long int abs(long int j);
+FEATURE_CXX23(constexpr) long long int abs(long long int j);
+FEATURE_CXX23(constexpr) float abs(float_type j);
+FEATURE_CXX23(constexpr) float_type fabs(float_type x);
 
 float_type hypot(float_type x, float_type y);
 float hypot(float_type x,
@@ -91,49 +89,52 @@ float_type erfc(float_type x);
 float_type lgamma(float_type x);
 float_type tgamma(float_type x);
 
-CONSTEXPR float_type ceil(float_type x);
-CONSTEXPR float_type floor(float_type x);
+FEATURE_CXX23(constexpr) float_type ceil(float_type x);
+FEATURE_CXX23(constexpr) float_type floor(float_type x);
 
 float_type nearbyint(float_type x);
 float_type rint(float_type x);
 long int lrint(float_type x);
 long long int llrint(float_type x);
 
-CONSTEXPR float_type round(float_type x);
-CONSTEXPR long int lround(float_type x);
-CONSTEXPR long long int llround(float_type x);
-CONSTEXPR float_type trunc(float_type x);
+FEATURE_CXX23(constexpr) float_type round(float_type x);
+FEATURE_CXX23(constexpr) long int lround(float_type x);
+FEATURE_CXX23(constexpr) long long int llround(float_type x);
+FEATURE_CXX23(constexpr) float_type trunc(float_type x);
 
-CONSTEXPR float_type fmod(float_type x, float_type y);
-CONSTEXPR float_type remainder(float_type x, float_type y);
-CONSTEXPR float_type remquo(float_type x, float_type y, int* quo);
-CONSTEXPR float_type copysign(float_type x, float_type y);
+FEATURE_CXX23(constexpr) float_type fmod(float_type x, float_type y);
+FEATURE_CXX23(constexpr) float_type remainder(float_type x, float_type y);
+FEATURE_CXX23(constexpr) float_type remquo(float_type x, float_type y, int* quo);
+FEATURE_CXX23(constexpr) float_type copysign(float_type x, float_type y);
 
 double nan(const char* tagp);
 
-CONSTEXPR float_type nextafter(float_type x, float_type y);
-CONSTEXPR float_type nexttoward(float_type x, long double y);
+FEATURE_CXX23(constexpr) float_type nextafter(float_type x, float_type y);
+FEATURE_CXX23(constexpr) float_type nexttoward(float_type x, long double y);
 
-CONSTEXPR float_type fdim(float_type x, float_type y);
-CONSTEXPR float_type fmax(float_type x, float_type y);
-CONSTEXPR float_type fmin(float_type x, float_type y);
-CONSTEXPR float_type fma(float_type x, float_type y, float_type z);
+FEATURE_CXX23(constexpr) float_type fdim(float_type x, float_type y);
+FEATURE_CXX23(constexpr) float_type fmax(float_type x, float_type y);
+FEATURE_CXX23(constexpr) float_type fmin(float_type x, float_type y);
+FEATURE_CXX23(constexpr) float_type fma(float_type x, float_type y, float_type z);
 
-CONSTEXPR float_type lerp(float_type a, float_type b, float_type t) NOEXCEPT;
+
+#if __cpp_lib_interpolate >= 201902L
+FEATURE_CXX23(constexpr) float_type lerp(float_type a, float_type b, float_type t) NOEXCEPT;
+#endif /* __cpp_lib_interpolate >= 201902L */
 
 // classification / comparison functions
-CONSTEXPR int fpclassify(float_type x);
-CONSTEXPR bool isfinite(float_type x);
-CONSTEXPR bool isinf(float_type x);
-CONSTEXPR bool isnan(float_type x);
-CONSTEXPR bool isnormal(float_type x);
-CONSTEXPR bool signbit(float_type x);
-CONSTEXPR bool isgreater(float_type x,float_type y);
-CONSTEXPR bool isgreaterequal(float_type x, float_type y);
-CONSTEXPR bool isless(float_type x, float_type y);
-CONSTEXPR bool islessequal(float_type x, float_type y);
-CONSTEXPR bool islessgreater(float_type x, float_type y);
-CONSTEXPR bool isunordered(float_type x, float_type y);
+FEATURE_CXX23(constexpr) int fpclassify(float_type x);
+FEATURE_CXX23(constexpr) bool isfinite(float_type x);
+FEATURE_CXX23(constexpr) bool isinf(float_type x);
+FEATURE_CXX23(constexpr) bool isnan(float_type x);
+FEATURE_CXX23(constexpr) bool isnormal(float_type x);
+FEATURE_CXX23(constexpr) bool signbit(float_type x);
+FEATURE_CXX23(constexpr) bool isgreater(float_type x,float_type y);
+FEATURE_CXX23(constexpr) bool isgreaterequal(float_type x, float_type y);
+FEATURE_CXX23(constexpr) bool isless(float_type x, float_type y);
+FEATURE_CXX23(constexpr) bool islessequal(float_type x, float_type y);
+FEATURE_CXX23(constexpr) bool islessgreater(float_type x, float_type y);
+FEATURE_CXX23(constexpr) bool isunordered(float_type x, float_type y);
 
 // special functions
 

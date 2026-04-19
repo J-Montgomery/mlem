@@ -15,8 +15,8 @@ find_package(GTest REQUIRED)
 add_library(mlem_compiler_flags INTERFACE)
 target_compile_options(mlem_compiler_flags INTERFACE
     -Wall
-    -Weverything
-    -ffp-contract=none
+    -Wextra
+    -ffp-contract=off
     $<$<CONFIG:Debug>:-g3 -ggdb>
 )
 target_link_options(mlem_compiler_flags INTERFACE
@@ -39,8 +39,8 @@ enable_testing()
 add_executable(mlem_f32_tests tests/f32/f32_tests.cpp)
 target_link_libraries(mlem_f32_tests
     PRIVATE
-        mlem 
-        mlem_compiler_flags 
+        mlem
+        mlem_compiler_flags
         GTest::gtest_main
 )
 gtest_discover_tests(mlem_f32_tests)
