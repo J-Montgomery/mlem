@@ -23,16 +23,31 @@ target_link_options(mlem_compiler_flags INTERFACE
     $<$<CONFIG:Debug>:-fno-omit-frame-pointer>
 )
 
+###############
+
+# mlem-accurate
 add_library(mlem
     src/mlem.cpp
     src/f32/stdlib_stubs.cpp
 )
-
 target_include_directories(mlem PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/headers>
     $<INSTALL_INTERFACE:include>
 )
 target_link_libraries(mlem PRIVATE mlem_compiler_flags)
+
+# mlem-fast
+add_library(mlem-fast
+    src/mlem.cpp
+    src/f32/stdlib_stubs.cpp
+)
+target_include_directories(mlem-fast PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/headers>
+    $<INSTALL_INTERFACE:include>
+)
+target_link_libraries(mlem-fast PRIVATE mlem_compiler_flags)
+
+################
 
 enable_testing()
 
